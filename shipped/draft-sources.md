@@ -138,3 +138,23 @@ Local review image: [open](../assets/media/shipped/drafts/breathe.webp)
 ### Coverage and checks for this batch
 
 Scanned git histories since 15 Nov across ~/Developer (including Influential), ~/Meridian and the portfolio, plus folders changed since then. Passed over: Two Shores (already listed), the Quit28 weekly-report automation and deploy triage tool (maintenance), the SEH calculator starter (internal template), the On track uni tracker (shows marks and deadlines), the final-year idea boards (planning), the Pip avatar (made with an image model) and homepage tweaks from 15 Nov (covered by the launch film). No changes since 15 Nov in Cadence, browser-lab, Quit28's product, Smoking Snapshot or JumpStart.
+
+## New since 16 November · 23 November 2026
+
+Two drafts, both draft: true. Newest entry before this run was 16 Nov (launch film and 3D lab).
+
+### 2026-11-22 · Meridian, like a car screen · strong
+uni. Two rounds borrowing Tesla's rules for touch: big targets, one thing at a time. Then it went on my iPad.
+Evidence: ~/Meridian: b906741 (round one board, /design/tesla/, 22 Nov 22:13), 169bf12 (round two, /design/tesla-2/, 23 Nov 00:20) and 04e5206 (Meridian Pad on the iPad, /design/pad/, 23 Nov 01:20).
+Visual source: round-two board at http://100.106.88.81:4980/design/tesla-2/#try, Moments, Agent ready, Night, 1440×900 viewport, cropped to the screen frame (1272×808). The board's own data is made up ("People and the day are made up"), including the meeting name; no real people, messages or to-dos. The Pad itself reads real agents, Helm and calendar, so it wasn't captured. Source capture: /Users/sheawilson/.t3/userdata/browser-artifacts/browser-screenshot-100-106-88-81-mwt1eyzb-d292bdef.png
+Local review image: [open](../assets/media/shipped/drafts/meridian-touch.webp)
+
+### 2026-11-21 · A homepage in 39 rounds · strong
+work. Two days from references to a working page, keeping the best of each round.
+Evidence: Influential/insight-lab: homepage rounds from 19 Nov 12:20 (Opus and Fable routes) to round 39 (dd7cbdc, 21 Nov 01:28) and 77a194f (21 Nov 01:41). Private Influential preview, not launched (target January 2027), so wraps: true and generic copy.
+Visual source: research/explore/v39.html served unchanged on a temporary local port, hero at 1440×900. Figures on the page are labelled illustrative. Source capture: /Users/sheawilson/.t3/userdata/browser-artifacts/browser-screenshot-127-0-0-1-mwt1eogw-2c8767b8.png
+Local review image: [open](../assets/media/shipped/drafts/private/insight-homepage.webp)
+
+### Coverage and checks for this batch
+
+Scanned git histories since 17 Nov across ~/Developer (including Influential, shared worktrees deduplicated), ~/Meridian and the portfolio, plus non-git folders changed since then. Passed over: JumpStart v2 (17 Nov, unmerged branch, and every screen shows real clients' logos and figures), the portfolio's time bar, favicon, business card and share-ready changes (portfolio details; time bar already turned down), the launch film's 20 Nov cut (already drafted), Other Hours and the email signature (turned down 19 Nov), the Met page (small), Cadence 0.19 and the Meetings edition (small), Meridian's sleep and Helio tracking (health data), Front Desk and shea0.com (personal tools), the Secret Santa app (real names), the Guess the UV prototype (one quick sketch), a family dashboard, and uni concept notes (text only). No changes since 16 Nov in Two Shores, browser-lab, Quit28's product or Smoking Snapshot.
