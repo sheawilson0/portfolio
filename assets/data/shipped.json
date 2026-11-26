@@ -2,6 +2,31 @@
   "_about": "Everything Shea has shipped, newest first. d = date, t = title, l = one line, p = project, k = personal | work | uni. img and href are optional. wraps: true keeps a card blurred until it can go public; write its t and l so they give nothing away. draft: true hides an entry until Shea has checked it. o is how the picture stands on the timeline: icon (an app icon), cutout (a transparent object), phone (a screenshot in a phone), screen (a screenshot in a window). No img: a tile with the first letter. minor: true marks small updates; the street can shrink or hide them. w/h are the source image dimensions. Images in shipped/ with w/h have 480w, 800w and 1200w WebP variants. After editing run node tools/sync-shipped.mjs to refresh the first-paint data in shipped/index.html.",
   "ships": [
     {
+      "d": "2026-11-26",
+      "p": "Nightfield",
+      "k": "personal",
+      "t": "A game drawn in letters",
+      "l": "A night meadow made only of text characters. Six rounds in two nights: wind, fog, a horse, a dog and a dragon.",
+      "img": "/assets/media/shipped/drafts/nightfield.webp",
+      "o": "screen",
+      "w": 1280,
+      "h": 800,
+      "video": "/assets/media/shipped/drafts/nightfield.mp4",
+      "draft": true
+    },
+    {
+      "d": "2026-11-25",
+      "p": "Heat",
+      "k": "personal",
+      "t": "Seven looks for a car chase",
+      "l": "One night of look tests for a chase game. Coastal Dusk looked best, Golden Miniature drove best.",
+      "img": "/assets/media/shipped/drafts/heat-looks.webp",
+      "o": "screen",
+      "w": 1280,
+      "h": 800,
+      "draft": true
+    },
+    {
       "d": "2026-11-22",
       "p": "Meridian",
       "k": "uni",

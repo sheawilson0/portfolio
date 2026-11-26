@@ -158,3 +158,24 @@ Local review image: [open](../assets/media/shipped/drafts/private/insight-homepa
 ### Coverage and checks for this batch
 
 Scanned git histories since 17 Nov across ~/Developer (including Influential, shared worktrees deduplicated), ~/Meridian and the portfolio, plus non-git folders changed since then. Passed over: JumpStart v2 (17 Nov, unmerged branch, and every screen shows real clients' logos and figures), the portfolio's time bar, favicon, business card and share-ready changes (portfolio details; time bar already turned down), the launch film's 20 Nov cut (already drafted), Other Hours and the email signature (turned down 19 Nov), the Met page (small), Cadence 0.19 and the Meetings edition (small), Meridian's sleep and Helio tracking (health data), Front Desk and shea0.com (personal tools), the Secret Santa app (real names), the Guess the UV prototype (one quick sketch), a family dashboard, and uni concept notes (text only). No changes since 16 Nov in Two Shores, browser-lab, Quit28's product or Smoking Snapshot.
+
+## New since 22 November · 26 November 2026
+
+Two drafts, both draft: true. Newest entry before this run was 22 Nov (Meridian, like a car screen).
+
+### 2026-11-26 · A game drawn in letters · strong
+personal. A night meadow made only of text characters. Six rounds in two nights: wind, fog, a horse, a dog and a dragon.
+Evidence: ~/Developer/nightfield, 109 commits from 24 Nov 23:30 (first ASCII meadow) to 26 Nov 02:58 (round six, the lean wyvern dragon merged). Rounds one to five on 25 Nov 01:11 to 01:57; round six (dog, characters, dragon) 26 Nov 01:47 to 02:58. ~/Developer/nightfield-ref holds mood stills from someone else's ASCII videos, for technique only; nothing from them is in the visual. Original world and characters (Rowan, Alder are in-game names).
+Visual source: Nightfield run unchanged on a temporary local port (tools/serve.py 14791), Chromium via Playwright. Poster: 1440×900 at 2× after walking right, scaled to 1280×800. Film: 1280×800 Playwright recording (walk right, call the dragon with R, it lands beside Rowan), trimmed to 10.5 s from 3.9 s, scaled to 800×500 at 24 fps, two-pass h264 at 270 kbps, yuv420p, no audio, faststart, 357548 bytes. No page errors.
+Local review image: [open](../assets/media/shipped/drafts/nightfield.webp)
+Local review film: [open](../assets/media/shipped/drafts/nightfield.mp4)
+
+### 2026-11-25 · Seven looks for a car chase · strong
+personal. One night of look tests for a chase game. Coastal Dusk looked best, Golden Miniature drove best.
+Evidence: ~/Developer/heat: 47871fd (scaffold, 25 Nov 00:18), 7cf607e (round one: Night Heat, Golden Miniature, Coastal Dusk, 00:31), 8128287 to c6372a3 (round two looks D to G, 00:47 to 00:53) and a9ad756 (handling options, 01:15). The verdict on round one is in docs/look-test-brief-2.md.
+Visual source: the project's own screenshot of look C, ~/Developer/heat/docs/looks/c.png (1280×800, 25 Nov 00:31), copied as it is and converted to WebP.
+Local review image: [open](../assets/media/shipped/drafts/heat-looks.webp)
+
+### Coverage and checks for this batch
+
+Scanned git histories since 23 Nov across ~/Developer (including Influential, shared JumpStart worktrees deduplicated), ~/Meridian and the portfolio, plus non-git folders changed since then. Passed over: Insight lab homepage rounds 40 to 43 (23 Nov, same work as the 21 Nov draft), the Smoking Snapshot sales carousel and one-pager (23 Nov, marked as needing client approval and mostly figures), the Insights Hub and Lineup Lab (internal), JumpStart's marketing bot key (back end), Meridian's Health tab and sleep tracking (health data), the verify-meridian skill and Front Desk grouping (tools), and the Secret Santa app (real names). No changes since 22 Nov in Cadence, Two Shores, browser-lab, Quit28's product or Smoking Snapshot's product.
