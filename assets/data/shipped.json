@@ -2,6 +2,19 @@
   "_about": "Everything Shea has shipped, newest first. d = date, t = title, l = one line, p = project, k = personal | work | uni. img and href are optional. wraps: true keeps a card blurred until it can go public; write its t and l so they give nothing away. draft: true hides an entry until Shea has checked it. o is how the picture stands on the timeline: icon (an app icon), cutout (a transparent object), phone (a screenshot in a phone), screen (a screenshot in a window). No img: a tile with the first letter. minor: true marks small updates; the street can shrink or hide them. w/h are the source image dimensions. Images in shipped/ with w/h have 480w, 800w and 1200w WebP variants. After editing run node tools/sync-shipped.mjs to refresh the first-paint data in shipped/index.html.",
   "ships": [
     {
+      "d": "2026-11-30",
+      "p": "Meridian",
+      "k": "uni",
+      "t": "Helm, as a phone mail app",
+      "l": "Seven rounds in one night. Swipe to settle, hold to talk, and sends you can feel.",
+      "img": "/assets/media/shipped/drafts/helm-mail.webp",
+      "o": "phone",
+      "w": 393,
+      "h": 852,
+      "video": "/assets/media/shipped/drafts/helm-mail.mp4",
+      "draft": true
+    },
+    {
       "d": "2026-11-26",
       "p": "Nightfield",
       "k": "personal",
@@ -12,6 +25,19 @@
       "w": 1280,
       "h": 800,
       "video": "/assets/media/shipped/drafts/nightfield.mp4",
+      "draft": true
+    },
+    {
+      "d": "2026-11-26",
+      "p": "Client work",
+      "k": "work",
+      "t": "A pitch page in a day",
+      "l": "One search box that answers the brief. Live by the afternoon, then finished with the team.",
+      "img": "/assets/media/shipped/drafts/private/pitch-page.webp",
+      "o": "screen",
+      "w": 1440,
+      "h": 500,
+      "wraps": true,
       "draft": true
     },
     {

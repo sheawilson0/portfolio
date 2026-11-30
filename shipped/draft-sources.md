@@ -179,3 +179,24 @@ Local review image: [open](../assets/media/shipped/drafts/heat-looks.webp)
 ### Coverage and checks for this batch
 
 Scanned git histories since 23 Nov across ~/Developer (including Influential, shared JumpStart worktrees deduplicated), ~/Meridian and the portfolio, plus non-git folders changed since then. Passed over: Insight lab homepage rounds 40 to 43 (23 Nov, same work as the 21 Nov draft), the Smoking Snapshot sales carousel and one-pager (23 Nov, marked as needing client approval and mostly figures), the Insights Hub and Lineup Lab (internal), JumpStart's marketing bot key (back end), Meridian's Health tab and sleep tracking (health data), the verify-meridian skill and Front Desk grouping (tools), and the Secret Santa app (real names). No changes since 22 Nov in Cadence, Two Shores, browser-lab, Quit28's product or Smoking Snapshot's product.
+
+## New since 26 November · 30 November 2026
+
+Two drafts, both draft: true. Newest entry before this run was 26 Nov (Nightfield).
+
+### 2026-11-30 · Helm, as a phone mail app · strong
+uni. Seven rounds in one night. Swipe to settle, hold to talk, and sends you can feel.
+Evidence: ~/Meridian main: a86cd35 (round one, /design/helm-mail/, 29 Nov 22:47), a01dd2a to 724aa62 (rounds two to six, 29 Nov 23:13 to 30 Nov 02:43) and ed1b113 (Fable's own version and a side-by-side board, 30 Nov 03:06). Dated 30 Nov, when the rounds finished.
+Visual source: round six, https://sheas-macbook-pro-home.tail05df69.ts.net/design/helm-mail-6/try.html?frame&view=swipe, run unchanged in Chromium via Playwright. Poster: 393×852 at 3×, scaled to 393×852 base with 480w/800w/1200w variants. Film: 786×1704 recording at 2× zoom, three cards settled with the arrow key, trimmed from 2.6 s to 5.8 s long, scaled to 400×868 at 24 fps, two-pass h264 at 420 kbps, yuv420p, no audio, faststart, 332385 bytes. The inbox is the prototype's own made-up emails (marked "made-up emails, nothing sends" in round one); no real people, messages or to-dos. No page errors.
+Local review image: [open](../assets/media/shipped/drafts/helm-mail.webp)
+Local review film: [open](../assets/media/shipped/drafts/helm-mail.mp4)
+
+### 2026-11-26 · A pitch page in a day · maybe
+work. One search box that answers the brief. Live by the afternoon, then finished with the team.
+Evidence: Influential/zoopla-just-ask: 1b83722 (first page, 26 Nov 11:33) to b383ef9 (final team edits, 17:16), 18 commits, published on Vercel that day. A new-business pitch, not public work, so wraps: true and generic copy.
+Visual source: the live pitch page at 1440×900, 2×, cropped to the search card and street (y 236 to 736) so the team's faces, the prospect's name and the footer are left out. Captured at 2880×1000, scaled to a 1440×500 base with 480w/800w/1200w variants.
+Local review image: [open](../assets/media/shipped/drafts/private/pitch-page.webp)
+
+### Coverage and checks for this batch
+
+Scanned git histories since 26 Nov 03:00 across ~/Developer (including Influential, shared worktrees deduplicated), ~/Meridian and the portfolio, plus non-git folders changed since then. Passed over: Insight lab rounds 44 to 46 (26 Nov) and the 30 Nov products-as-stories and brand mock-ups (same private work as the 9 Nov and 21 Nov drafts), the Moving day pitch alternative (eight minutes, same pitch), the JumpStart summary page (real people and client logos), the design experiment app (interview transcripts with real people), the taste benchmark (a tool), Grok Watch (a tool), the uni shadow project (text only), and the portfolio's faster first load (maintenance). No changes since 26 Nov in Cadence, Two Shores, browser-lab, Quit28's product, Smoking Snapshot's product or Nightfield.
