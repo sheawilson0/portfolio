@@ -439,3 +439,13 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .2 });
   document.querySelectorAll('video[data-autoplay]').forEach((v) => io.observe(v));
 })();
+
+/* A buzz in the hand on iPhone. Safari only gives one when a real switch is tapped by a finger (since iOS 26.5 a
+   click from code no longer counts), so a see-through label wired to a hidden switch sits over the button and takes
+   the tap. The tap still reaches the button; the switch's own click goes no further. Android uses navigator.vibrate. */
+window.haptic = (el) => {
+  if (!el || !(/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))) return;
+  if (el.querySelector(':scope > .haptic')) return;
+  el.insertAdjacentHTML('beforeend', '<label class="haptic" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>');
+};
+document.addEventListener('click', (e) => { if (e.target.matches?.('.haptic input')) e.stopPropagation(); }, true);

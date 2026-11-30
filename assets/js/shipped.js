@@ -150,18 +150,14 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden && ctx) ctx.resume().catch(() => {}); });
 
   /* A like you can hear and feel: two soft rising notes and a tap in the hand; taking it back is one lower note.
-     The tap is a vibration on Android and, on iPhone, a hidden switch flicked inside the press, which Safari
-     answers with a real haptic. */
-  let tapEl = null;
+     The tap is a vibration on Android; on iPhone it comes from the switch over the heart (window.haptic, site.js). */
   function felt(on) {
     if (ctx && ctx.state === 'running') {
       const note = (f, at, gain, len) => { const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * .97, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + len + .02); };
       if (on) { note(784, 0, .05, .16); note(1175, .06, .04, .26); } else note(523, 0, .035, .12);
     }
     if (!matchMedia('(pointer: coarse)').matches) return;
-    if (navigator.vibrate) { navigator.vibrate(on ? 8 : 4); return; }
-    if (!tapEl) { tapEl = document.createElement('label'); tapEl.className = 'st-tap'; tapEl.setAttribute('aria-hidden', 'true'); tapEl.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.append(tapEl); }
-    tapEl.click();
+    navigator.vibrate?.(on ? 8 : 4);
   }
 
   const initial = document.querySelector('#shipped-data');
@@ -288,6 +284,7 @@
       }).join('');
       items.forEach((el) => el.sprite?.stop());
       items = [...track.children];
+      track.querySelectorAll('.st-heart').forEach((b) => window.haptic?.(b));
       stands = items.map(el => el.querySelector('.st-stand'));
       items.forEach((el) => { const o = el.querySelector('.obj-sprite'), f = el.querySelector('.obj-line > span'); el.sprite = o ? sprite(o) : f ? face(f) : null; });
       // One tick per ship; the first of each month stands taller and carries its name.

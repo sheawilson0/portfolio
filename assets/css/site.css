@@ -494,3 +494,6 @@ footer a:hover { color: var(--ink); }
 @media (max-width: 1440px) {
   .case main, .home .work { overflow-x: clip; }
 }
+/* The see-through tap catcher that gives a haptic on iPhone (site.js). */
+.haptic { position: absolute; inset: 0; touch-action: manipulation; }
+.haptic input { position: absolute; width: 1px; height: 1px; margin: 0; visibility: hidden; }

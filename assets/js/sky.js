@@ -480,6 +480,7 @@
         <span class="sb-nowtag" aria-hidden="true">Now</span>
       </div></div>`;
     document.body.append(bar);
+    bar.querySelectorAll('[data-m]').forEach((b) => window.haptic?.(b));
     inner = bar.firstElementChild; dialEl = bar.querySelector('.sb-dial'); svg = dialEl.firstElementChild; timeEl = bar.querySelector('.sb-time');
     bar.addEventListener('click', (e) => {
       const b = e.target.closest('[data-m]');
@@ -770,14 +771,9 @@
       },
     };
   }
-  // A tick in the hand at every quarter hour on phones: a vibration on Android, the switch trick on iPhone.
-  let tapEl = null;
-  function tap() {
-    if (!bar || !matchMedia('(pointer: coarse)').matches) return;
-    if (navigator.vibrate) { navigator.vibrate(4); return; }
-    if (!tapEl) { tapEl = document.createElement('label'); tapEl.className = 'sb-tap'; tapEl.setAttribute('aria-hidden', 'true'); tapEl.innerHTML = '<input type="checkbox" switch tabindex="-1">'; bar.append(tapEl); }
-    tapEl.click();
-  }
+  // A tick in the hand at every quarter hour on Android phones. iPhones only buzz for a tap on a real switch, so a drag
+  // can't tick there; Light, Dark and Live buzz instead (window.haptic, site.js).
+  function tap() { if (bar && matchMedia('(pointer: coarse)').matches) navigator.vibrate?.(4); }
 
   /* ── The genie ──
      While the card moves, its glass is one layer cut to the funnel's outline, and its contents are 6px slices,

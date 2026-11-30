@@ -60,7 +60,7 @@
 .sb-slice * { transition: none !important; animation: none !important; }
 .sb-in { padding: 10px 14px 8px; }
 .sb-modes { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; }
-.sb-modes button { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 4px; color: var(--ink-2); transition: color .2s var(--ease), scale .2s var(--ease); }
+.sb-modes button { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 4px; color: var(--ink-2); transition: color .2s var(--ease), scale .2s var(--ease); }
 .sb-modes button:hover, .sb-modes button[aria-pressed="true"] { color: var(--ink); }
 .sb-modes button:active { scale: .95; }
 .sb-live { width: 6px; height: 6px; border-radius: 50%; background: #ff9a1f; }
@@ -90,7 +90,6 @@
 .sb-dial.on-now .sb-nowtag { opacity: 1; }
 /* In Light or Dark the day is resting: touch it to follow the sky again. */
 .sky-bar.is-fixed .sb-dial svg, .sky-bar.is-fixed .sb-time { opacity: .45; }
-.sb-tap { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
 @media (pointer: coarse) { .sb-modes button { height: 40px; } }
 
 /* ───────── The sky button ─────────
