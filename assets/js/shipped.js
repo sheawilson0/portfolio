@@ -293,7 +293,7 @@
         const newest = [...items].reverse().find((el) => !el.classList.contains('is-wraps'));
         // The one it opens on is the first thing you see: fetch its picture now, ahead of the rest.
         const first = (target || newest)?.querySelector('.st-stand img');
-        if (first) { first.loading = 'eager'; first.fetchPriority = 'high'; }
+        if (first) { first.fetchPriority = 'high'; first.loading = 'eager'; }
         if (target) { go(target, false); open(target); } else if (newest) go(newest, false); else track.scrollLeft = track.scrollWidth;
         onScroll();
       }
