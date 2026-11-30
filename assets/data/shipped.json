@@ -11,8 +11,7 @@
       "o": "phone",
       "w": 393,
       "h": 852,
-      "video": "/assets/media/shipped/drafts/helm-mail.mp4",
-      "draft": true
+      "video": "/assets/media/shipped/drafts/helm-mail.mp4"
     },
     {
       "d": "2026-11-26",
@@ -24,8 +23,7 @@
       "o": "screen",
       "w": 1280,
       "h": 800,
-      "video": "/assets/media/shipped/drafts/nightfield.mp4",
-      "draft": true
+      "video": "/assets/media/shipped/drafts/nightfield.mp4"
     },
     {
       "d": "2026-11-26",
@@ -37,8 +35,7 @@
       "o": "screen",
       "w": 1440,
       "h": 500,
-      "wraps": true,
-      "draft": true
+      "wraps": true
     },
     {
       "d": "2026-11-25",
@@ -49,20 +46,7 @@
       "img": "/assets/media/shipped/drafts/heat-looks.webp",
       "o": "screen",
       "w": 1280,
-      "h": 800,
-      "draft": true
-    },
-    {
-      "d": "2026-11-22",
-      "p": "Meridian",
-      "k": "uni",
-      "t": "Meridian, like a car screen",
-      "l": "Two rounds borrowing Tesla's rules for touch: big targets, one thing at a time. Then it went on my iPad.",
-      "img": "/assets/media/shipped/drafts/meridian-touch.webp",
-      "o": "screen",
-      "w": 1272,
-      "h": 808,
-      "draft": true
+      "h": 800
     },
     {
       "d": "2026-11-21",
@@ -74,8 +58,7 @@
       "o": "screen",
       "w": 1430,
       "h": 900,
-      "wraps": true,
-      "draft": true
+      "wraps": true
     },
     {
       "d": "2026-11-16",
@@ -87,8 +70,7 @@
       "o": "screen",
       "w": 1920,
       "h": 1080,
-      "video": "/assets/media/shipped/drafts/launch-film.mp4",
-      "draft": true
+      "video": "/assets/media/shipped/drafts/launch-film.mp4"
     },
     {
       "d": "2026-11-16",
@@ -99,8 +81,7 @@
       "img": "/assets/media/shipped/drafts/ar-sky.webp",
       "o": "screen",
       "w": 1280,
-      "h": 800,
-      "draft": true
+      "h": 800
     },
     {
       "d": "2026-11-15",
@@ -111,8 +92,7 @@
       "img": "/assets/media/shipped/drafts/breathe.webp",
       "o": "screen",
       "w": 1260,
-      "h": 1000,
-      "draft": true
+      "h": 1000
     },
     {
       "d": "2026-11-15",
@@ -243,17 +223,6 @@
       "l": "With the launch film at the top.",
       "href": "/quit28.html",
       "minor": true
-    },
-    {
-      "d": "2026-10-28",
-      "p": "Ornament lab",
-      "k": "personal",
-      "t": "An agent that feels painted",
-      "l": "Three looks for the same seven states: oil, manuscript and stained glass.",
-      "img": "/assets/media/shipped/drafts/ornament.webp",
-      "o": "screen",
-      "w": 1280,
-      "h": 800
     },
     {
       "d": "2026-10-25",
