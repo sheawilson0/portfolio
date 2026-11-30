@@ -13,8 +13,8 @@ const lead = data.ships.filter((s) => !s.draft && !s.minor).sort((a, b) => b.d.l
 const id = (s) => `${s.d}-${s.t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`; // as in shipped.js
 const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const plain = lead?.img && !lead.video && ['icon', 'cutout', 'phone', 'screen'].includes(lead.o);
-const link = !plain ? '' : !(lead.w && lead.h) ? `<link rel="preload" as="image" fetchpriority="high" href="${attr(lead.img)}">`
-  : `<link rel="preload" as="image" fetchpriority="high" imagesrcset="${attr([480, 800, 1200].map((w) => `${lead.img.replace('.webp', `-${w}w.webp`)} ${w}w`).join(', '))}" imagesizes="(max-width: 700px) 280px, 360px">`;
+const link = !plain ? '' : !(lead.w && lead.h) ? `<link rel="preload" as="image" href="${attr(lead.img)}">`
+  : `<link rel="preload" as="image" imagesrcset="${attr([480, 800, 1200].map((w) => `${lead.img.replace('.webp', `-${w}w.webp`)} ${w}w`).join(', '))}" imagesizes="(max-width: 700px) 280px, 360px">`;
 const preload = !link ? '' : `<script id="shipped-lead">if (!new URLSearchParams(location.search).has('drafts') && [${JSON.stringify('#' + id(lead))}, ''].includes(decodeURIComponent(location.hash))) document.head.insertAdjacentHTML('beforeend', ${JSON.stringify(link)});</script>\n`;
 html = html.replace(/<script id="shipped-lead">[\s\S]*?<\/script>\n/, '').replace('<script src="/assets/js/sky.js"></script>', () => `${preload}<script src="/assets/js/sky.js"></script>`);
 await writeFile(page, html);
