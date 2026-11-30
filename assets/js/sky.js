@@ -145,7 +145,11 @@
   const smooth = (t) => t * t * (3 - 2 * t);
   const lum = (h) => hex(h).map((v) => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
 
-  let frozen = params.get('t'), frozenDate = params.get('d');
+  // A time picked on the time bar holds until Live is pressed, closed or not, and page to page for this visit.
+  const HOLD = 'sky-time';
+  const held = () => { try { const v = sessionStorage.getItem(HOLD); return /^\d{1,2}:\d{2}$/.test(v || '') ? v : null; } catch (e) { return null; } };
+  const hold = (v) => { try { if (v) sessionStorage.setItem(HOLD, v); else sessionStorage.removeItem(HOLD); } catch (e) {} };
+  let frozen = params.get('t') || (embed ? null : held()), frozenDate = params.get('d');
   root.dataset.top = 'sky'; // project pages open under the homepage's sky
   function now() {
     const w = wall(Date.now());
@@ -384,7 +388,7 @@
   }
   function endSweep() {
     if (!root.classList.contains('sky-sweep')) return;
-    cancelAnimationFrame(sweepRaf); frozen = null;
+    cancelAnimationFrame(sweepRaf); frozen = null; hold(null);
     root.classList.remove('sky-sweep');
     paint(true);
   }
@@ -415,7 +419,7 @@
   addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, [contenteditable]')) return;
     if (e.key === 'd') setMode(root.dataset.theme === 'dark' ? 'light' : 'dark');
-    else if (e.key === 'D') setMode('sky');
+    else if (e.key === 'D') { frozen = null; hold(null); dial.live = true; setMode('sky'); }
   });
 
   /* ───────── Favicon ───────── */
@@ -444,7 +448,7 @@
      anywhere on the path, or tap the little Now dot to go back. The sun springs rather than jumps, the minutes
      roll, and every quarter hour the sun passes plays a music-box note that climbs as the sun rises.
      The path gives more room to sunrise and sunset, where the sky changes most, so they don't flash past.
-     Closing it goes back to now. */
+     A time you pick holds when the card closes, and Live lets go of it again. */
   const fmt = (m) => { const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0'); return `${h % 12 || 12}:${mm}${h < 12 ? 'am' : 'pm'}`; };
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -483,7 +487,7 @@
       const m = b.dataset.m;
       if (m === 'sky') { if (mode !== 'sky') setMode('sky', null, true); unlock(); goLive(); return; }
       setMode(m);
-      dial.live = true; frozen = null; frozenDate = null; dial.pos = dial.to = now().min; dial.vel = 0;
+      dial.live = true; frozen = null; frozenDate = null; hold(null); dial.pos = dial.to = now().min; dial.vel = 0;
       paint(true);
     });
     const local = (e) => { const r = svg.getBoundingClientRect(); return { x: clamp(e.clientX - r.left, 0, r.width), y: e.clientY - r.top }; };
@@ -525,16 +529,31 @@
       dial.live = false; dial.to = to; run();
     });
   }
-  // The card hangs under the nav's sky button and pours out of it. Pages without one get it at the bottom.
+  // The card hangs under the nav's sky button and pours out of it. At the top of the page it lines up with the button;
+  // once the nav has shrunk into its pill it hangs centred under the pill. Pages without a button get it at the bottom.
   const button = () => { const b = document.querySelector('.theme-toggle'); return b && b.getClientRects().length ? b : null; };
   function place() {
-    const b = button(), W = bar.offsetWidth;
+    const b = button(), W = bar.offsetWidth, pill = document.querySelector('.nav.is-scrolled .nav-pill');
     if (b) {
-      const r = b.getBoundingClientRect();
+      const r = b.getBoundingClientRect(), p = pill && pill.getBoundingClientRect();
       bar.classList.remove('is-docked');
-      bar.style.left = `${clamp(r.right + 6 - W, 12, innerWidth - W - 12)}px`;
-      bar.style.top = `${r.bottom + 8}px`;
+      bar.style.left = `${clamp(p ? (p.left + p.right - W) / 2 : r.right + 6 - W, 12, innerWidth - W - 12)}px`;
+      bar.style.top = `${(p ? p.bottom : r.bottom) + 8}px`;
     } else { bar.classList.add('is-docked'); bar.style.left = bar.style.top = ''; }
+  }
+  // If the nav shrinks or grows while the card is open, the card follows it there over the nav's own 280ms.
+  // Set up the first time the card opens, since this script runs before the nav exists.
+  let navWatch = null;
+  function watchNav() {
+    const nav = document.querySelector('.nav');
+    if (navWatch || !nav) return;
+    navWatch = new MutationObserver(() => {
+      if (!barOpen) return;
+      const until = performance.now() + 340;
+      const follow = () => { if (!barOpen) return; place(); if (performance.now() < until) requestAnimationFrame(follow); };
+      requestAnimationFrame(follow);
+    });
+    navWatch.observe(nav, { attributes: true, attributeFilter: ['class'] });
   }
   function source() {
     const b = !bar.classList.contains('is-docked') && button();
@@ -547,7 +566,7 @@
     barOpen = true;
     root.classList.add('sun-on');
     bar.classList.add('is-open');
-    place();
+    watchNav(); place();
     if (!dial.raf) { dial.live = !frozen; dial.pos = dial.to = now().min; dial.vel = 0; }
     dial.key = '';
     paint(true); paintNow(true);
@@ -558,13 +577,20 @@
     barOpen = false;
     root.classList.remove('sun-on');
     dial.drag = null; dial.hp = null;
-    if (frozen || frozenDate) goLive(); // the sky glides back to now as the card pours away
     genie(false);
     decorate();
   }
   const toggleBar = () => (barOpen ? closeBar() : openBar());
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && barOpen) { closeBar(); button()?.focus({ preventScroll: true }); } });
-  document.addEventListener('pointerdown', (e) => { if (barOpen && !bar.contains(e.target) && !e.target.closest?.('.theme-toggle')) closeBar(); }, true);
+  // While the light/dark fade plays, the browser hands every tap to the page rather than to what's under it. So taps are
+  // judged by where they land: inside the card they don't close it, and one on Light, Dark or Live still presses it.
+  const hit = (el, e) => { const r = el.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
+  document.addEventListener('pointerdown', (e) => { if (barOpen && !bar.contains(e.target) && !hit(bar, e) && !e.target.closest?.('.theme-toggle')) closeBar(); }, true);
+  document.addEventListener('click', (e) => {
+    if (!barOpen || bar.contains(e.target)) return;
+    const b = [...bar.querySelectorAll('[data-m]')].find((x) => hit(x, e));
+    if (b) { e.preventDefault(); b.click(); }
+  }, true);
   addEventListener('resize', () => { if (barOpen) { place(); dial.key = ''; renderDial(); } });
 
   /* ── The path ── */
@@ -689,7 +715,7 @@
       if (last) daySound(height(dial.pos, last.n), Math.abs(dial.vel), crossed ? q : null);
     } else {
       dial.pos = dial.to; dial.vel = 0; dial.q = -1;
-      if (dial.live) { frozen = null; frozenDate = null; } else frozen = toHM(Math.round(dial.pos));
+      if (dial.live) { frozen = null; frozenDate = null; hold(null); } else { frozen = toHM(Math.round(dial.pos)); hold(frozen); }
       daySound(null);
     }
     paintNow(!moving);
@@ -828,7 +854,8 @@
   }
   function syncBar() {
     if (!bar || !last) return;
-    bar.querySelectorAll('[data-m]').forEach((b) => { const v = String(b.dataset.m === last.mode); if (b.getAttribute('aria-pressed') !== v) b.setAttribute('aria-pressed', v); });
+    // Live is only lit while the sky follows now; picking a time lets go of it.
+    bar.querySelectorAll('[data-m]').forEach((b) => { const v = String(b.dataset.m === last.mode && (b.dataset.m !== 'sky' || dial.live)); if (b.getAttribute('aria-pressed') !== v) b.setAttribute('aria-pressed', v); });
     bar.classList.toggle('is-live', dial.live && !frozen && last.mode === 'sky');
     bar.classList.toggle('is-fixed', last.mode !== 'sky');
     if (!dial.raf && dial.live && !frozen) dial.pos = dial.to = last.n.min;
@@ -862,7 +889,7 @@
   const TOP = '.hero-shot, .film-frame, .stage-media, main .card .media';
   const named = (el) => { document.querySelectorAll('[style*="view-transition-name: project"]').forEach((x) => { x.style.viewTransitionName = ''; }); if (el) el.style.viewTransitionName = 'project'; };
   document.addEventListener('click', (e) => {
-    const a = e.target.closest?.('.work a[href$=".html"], .cs-next a[href$=".html"]');
+    const a = e.target.closest?.('.work a:not([target="_blank"], [href^="shipped"]), .cs-next a');
     if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) named(a.closest('.item')?.querySelector('.card') || a);
   });
   addEventListener('pagereveal', (e) => {
