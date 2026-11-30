@@ -12,7 +12,7 @@ html = html.includes('id="shipped-data"') ? html.replace(/<script type="applicat
 const lead = data.ships.filter((s) => !s.draft && !s.minor).sort((a, b) => b.d.localeCompare(a.d)).find((s) => !s.wraps);
 const id = (s) => `${s.d}-${s.t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`; // as in shipped.js
 const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-const plain = lead?.img && !lead.video && ['icon', 'cutout', 'phone', 'screen'].includes(lead.o);
+const plain = lead?.img && !lead.video && !lead.obj && ['icon', 'cutout', 'phone', 'screen'].includes(lead.o);
 const link = !plain ? '' : !(lead.w && lead.h) ? `<link rel="preload" as="image" href="${attr(lead.img)}">`
   : `<link rel="preload" as="image" imagesrcset="${attr([480, 800, 1200].map((w) => `${lead.img.replace('.webp', `-${w}w.webp`)} ${w}w`).join(', '))}" imagesizes="(max-width: 700px) 280px, 360px">`;
 const preload = !link ? '' : `<script id="shipped-lead">if (!new URLSearchParams(location.search).has('drafts') && [${JSON.stringify('#' + id(lead))}, ''].includes(decodeURIComponent(location.hash))) document.head.insertAdjacentHTML('beforeend', ${JSON.stringify(link)});</script>\n`;
