@@ -2,6 +2,8 @@
 (() => {
   const viewer = document.querySelector('spline-viewer[data-url]');
   if (!viewer) return;
+  // Phones keep the still: the scene follows a mouse, which a phone hasn't got, and loading it there was slow and jumpy.
+  if (matchMedia('(pointer: coarse), (max-width: 720px)').matches) { viewer.remove(); return; }
   let loading = false, visible = false;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   // The pinned viewer (1.9.82) exposes its runtime here. Keep the scene in memory
