@@ -617,9 +617,6 @@
     dial.lens = [0];
     for (let i = 1; i <= 288; i++) dial.lens.push(dial.lens[i - 1] + Math.hypot(dial.xs[i] - dial.xs[i - 1], dial.ys[i] - dial.ys[i - 1]));
     svg.setAttribute('viewBox', `0 0 ${W} ${DH}`);
-    const d = 'M' + dial.xs.map((x, i) => `${x.toFixed(1)} ${dial.ys[i].toFixed(1)}`).join('L');
-    bar.querySelector('.sb-curve').setAttribute('d', d);
-    bar.querySelector('.sb-lit').setAttribute('d', d);
     bar.querySelector('.sb-hz').setAttribute('d', `M0 ${HZ}H${W}`);
   }
   function at(m) {
@@ -634,9 +631,16 @@
   }
   const nowMin = () => wall(Date.now()).min;
   const showNow = () => !(dial.live && Math.abs(dial.pos - nowMin()) < 8);
-  // Stroke only the given stretches of the path (a dash pattern that starts with an empty dash).
+  // Draw only the given stretches of the path, each its own piece. (A dash pattern did this once, but Safari puts
+  // the breaks in the wrong place, so a second gap wandered along the line.)
   const minus = (from, gaps) => gaps.reduce((out, [a, b]) => out.flatMap(([s, e]) => (b <= s || a >= e ? [[s, e]] : [[s, Math.min(e, a)], [Math.max(s, b), e]].filter(([x, y]) => y > x))), [from]);
-  const dashes = (show, T) => { const out = [0]; let p = 0; show.forEach(([s, e]) => { s = clamp(s, p, T); e = clamp(e, s, T); out.push((s - p).toFixed(1), (e - s).toFixed(1)); p = e; }); out.push(T + 50); return out.join(' '); };
+  const along = (l) => { const L = dial.lens; let j = 0; while (j < 287 && L[j + 1] < l) j++; const f = clamp((l - L[j]) / ((L[j + 1] - L[j]) || 1), 0, 1); return `${(dial.xs[j] + (dial.xs[j + 1] - dial.xs[j]) * f).toFixed(1)} ${(dial.ys[j] + (dial.ys[j + 1] - dial.ys[j]) * f).toFixed(1)}`; };
+  const pieces = (show, T) => show.map(([s, e]) => {
+    s = clamp(s, 0, T); e = clamp(e, s, T);
+    let d = `M${along(s)}`;
+    for (let i = 0; i <= 288; i++) if (dial.lens[i] > s && dial.lens[i] < e) d += `L${dial.xs[i].toFixed(1)} ${dial.ys[i].toFixed(1)}`;
+    return d + `L${along(e)}`;
+  }).join('') || 'M0 0';
 
   function renderDial() {
     if (!bar || !last || !bar.classList.contains('is-open')) return;
@@ -654,7 +658,7 @@
     const gaps = [[P.l - 10, P.l + 10]];
     if (seeNow) gaps.push([Q.l - 5.5, Q.l + 5.5]);
     gaps.sort((a, b) => a[0] - b[0]);
-    bar.querySelector('.sb-curve').setAttribute('stroke-dasharray', dashes(minus([0, T], gaps), T));
+    bar.querySelector('.sb-curve').setAttribute('d', pieces(minus([0, T], gaps), T));
     const coarse = matchMedia('(pointer: coarse)').matches;
     const onSun = !!hp && Math.hypot(hp.x - P.x, hp.y - P.y) <= (coarse ? 28 : 18);
     const onNow = !!hp && seeNow && !onSun && Math.hypot(hp.x - Q.x, hp.y - Q.y) <= 12;
@@ -662,7 +666,7 @@
     dialEl.classList.toggle('on-now', onNow);
     // Under the pointer, the path darkens a little, so you can see where a tap will land.
     dialEl.classList.toggle('is-near', !!hp && !onNow);
-    if (hp) { const l = at(toMin(hp.x)).l; bar.querySelector('.sb-lit').setAttribute('stroke-dasharray', dashes(minus([l - 22, l + 22], gaps), T)); }
+    if (hp) { const l = at(toMin(hp.x)).l; bar.querySelector('.sb-lit').setAttribute('d', pieces(minus([l - 22, l + 22], gaps), T)); }
     tag.style.translate = `${Q.x.toFixed(1)}px ${(Q.y - 24).toFixed(1)}px`;
     // The time rides above the sun, kept inside the card.
     const shown = dial.live && !dial.raf ? n.min : dial.drag ? snap(dial.pos) : Math.round(clamp(dial.pos, 0, 1439));
@@ -741,6 +745,9 @@
       if (actx.state === 'suspended') actx.resume();
     } catch (e) {}
   }
+  // iPhones only let sound start when a finger lifts, not when it lands, so the tap that opens the card (or any tap
+  // inside it) wakes the sound too. Otherwise the first drag on a phone stays silent.
+  ['touchend', 'click'].forEach((t) => document.addEventListener(t, (e) => { if (e.target.closest?.('.theme-toggle, .sky-bar')) unlock(); }, { capture: true, passive: true }));
   function daySound(h, speed, q) {
     if (h == null || q == null || !actx || actx.state !== 'running') return;
     (voice ||= musicBox(actx)).quarter(q, h);

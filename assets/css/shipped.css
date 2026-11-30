@@ -61,7 +61,7 @@
 .st-track::-webkit-scrollbar { display: none; }
 .st-track.is-dragging { cursor: grabbing; }
 .st-item { --near: 1; position: relative; flex: none; width: 240px; height: 430px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; text-align: center; transition: opacity .35s var(--ease); }
-.st-hit { position: absolute; inset: 0; z-index: 2; border-radius: 20px; cursor: inherit; -webkit-tap-highlight-color: transparent; }
+.st-hit { position: absolute; inset: 0; z-index: 2; border-radius: 20px; cursor: inherit; }
 .st-hit:focus-visible { outline: 2px solid var(--hi); outline-offset: 4px; }
 .st-item > time { font-size: 15px; font-weight: 500; color: var(--st-date); transition: color .3s var(--ease); }
 /* Every object stands on the same ground line; near the focus they stand a touch taller. */
@@ -244,3 +244,4 @@
 
 /* Review labels use the street’s quiet date lettering. */
 .st-draft { margin-left: 6px; padding: 2px 5px; border: 1px solid currentColor; border-radius: 4px; font-size: 10px; }
+.st-tap { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }

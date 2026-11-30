@@ -149,6 +149,21 @@
   ['pointerdown', 'touchend', 'keydown'].forEach((t) => addEventListener(t, wakeAudio, { capture: true, passive: true }));
   document.addEventListener('visibilitychange', () => { if (!document.hidden && ctx) ctx.resume().catch(() => {}); });
 
+  /* A like you can hear and feel: two soft rising notes and a tap in the hand; taking it back is one lower note.
+     The tap is a vibration on Android and, on iPhone, a hidden switch flicked inside the press, which Safari
+     answers with a real haptic. */
+  let tapEl = null;
+  function felt(on) {
+    if (ctx && ctx.state === 'running') {
+      const note = (f, at, gain, len) => { const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * .97, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + len + .02); };
+      if (on) { note(784, 0, .05, .16); note(1175, .06, .04, .26); } else note(523, 0, .035, .12);
+    }
+    if (!matchMedia('(pointer: coarse)').matches) return;
+    if (navigator.vibrate) { navigator.vibrate(on ? 8 : 4); return; }
+    if (!tapEl) { tapEl = document.createElement('label'); tapEl.className = 'st-tap'; tapEl.setAttribute('aria-hidden', 'true'); tapEl.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.append(tapEl); }
+    tapEl.click();
+  }
+
   const initial = document.querySelector('#shipped-data');
   (initial ? Promise.resolve(JSON.parse(initial.textContent)) : fetch('/assets/data/shipped.json').then(r => r.json())).then(({ ships }) => {
     const drafts = new URLSearchParams(location.search).has('drafts') && !!document.querySelector('[data-street]');
@@ -418,6 +433,7 @@
         on ? hearts.add(k) : hearts.delete(k); save();
         heart.classList.toggle('is-on', on); heart.setAttribute('aria-pressed', String(on));
         if (on && !reduced) { heart.classList.remove('is-pop'); void heart.offsetWidth; heart.classList.add('is-pop'); }
+        felt(on);
         return;
       }
       const el = e.target.closest('.st-hit')?.parentElement;
@@ -475,7 +491,7 @@
     const searchOpen = (on) => {
       menuOpen(false);
       root.classList.toggle('is-searching', on);
-      if (on) { input.value = ''; find(); setTimeout(() => input.focus(), 20); } else root.querySelector('[data-search-btn]').focus({ preventScroll: true });
+      if (on) { input.value = ''; find(); input.focus({ preventScroll: true }); } // straight away, inside the tap, or iPhones won't bring the keyboard up else root.querySelector('[data-search-btn]').focus({ preventScroll: true });
     };
     function choose(s) {
       searchOpen(false);
