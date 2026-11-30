@@ -39,8 +39,7 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/sky.css">
 <link rel="stylesheet" href="assets/css/shipped.css">
-<link rel="stylesheet" href="assets/css/ship-objects.css">
-<link rel="stylesheet" href="assets/css/tiles.css">
+<link rel="stylesheet" href="assets/css/tiles.css?v=pip-home">
 <link rel="stylesheet" href="assets/css/home.css">
 </head>
 <body class="home" data-work="cards" data-copy="cap" data-q28="hand" data-brain="show" data-contact="quiet" data-ship="yellow" data-gap="roomy" data-phones="snap" data-skylook="street" data-arc="none" data-page="sky" data-fill="clear" data-edge="off" data-glow="off" data-shadow="off" data-hero="headline" data-air="airy" data-ring="sky" data-layout="peng" data-about="together" data-top="sky">
@@ -97,7 +96,7 @@
     <span class="tile-cap"><b>Amp</b><span>A concept music player</span></span>
   </a>
   <a class="tile m-ship" href="shipped/">
-    <span class="tile-art"><span class="ship-hero" aria-hidden="true"><span class="ship-fly" data-fly></span><span class="obj-sprite ship-pip" style="--sheet:url('/assets/media/shipped/pip.webp')"></span></span></span>
+    <span class="tile-art"><span class="ship-hero" aria-hidden="true"><span class="ship-fly" data-fly></span><span class="obj-sprite ship-pip" style="--sheet:url('/assets/media/shipped/pip-home.webp')"></span></span></span>
     <span class="tile-cap"><b>Shipped</b><span><span data-ship-count>38</span> things since August</span></span>
   </a>
 </section>
@@ -128,7 +127,7 @@
           </div>
         </div>
         <div class="media">
-          <div class="screen snap-results" data-depth="-0.9"><img decoding="async" src="assets/media/home/snapshot-results.webp" alt="Snapshot results: 269 cigarettes smoked in the last 12 months, 13 packets" width="1400" height="1050" fetchpriority="low" srcset="assets/media/home/snapshot-results-480w.webp 480w, assets/media/home/snapshot-results-800w.webp 800w, assets/media/home/snapshot-results-1200w.webp 1200w, assets/media/home/snapshot-results.webp 1400w" sizes="(max-width: 720px) 73.08vw, (max-width: 1512px) 29.83vw, 451px"></div>
+          <div class="screen snap-results" data-depth="-0.9"><img decoding="async" src="assets/media/home/snapshot-results.webp" alt="Snapshot results: 269 cigarettes smoked in the last 12 months, 13 packets" width="1400" height="1050" srcset="assets/media/home/snapshot-results-480w.webp 480w, assets/media/home/snapshot-results-800w.webp 800w, assets/media/home/snapshot-results-1200w.webp 1200w, assets/media/home/snapshot-results.webp 1400w" sizes="(max-width: 720px) 73.08vw, (max-width: 1512px) 29.83vw, 451px"></div>
           <img decoding="async" class="device" data-depth="1" fetchpriority="high" src="assets/media/home/snapshot-phone.webp" alt="Smoking Snapshot on a phone, asking which smoking pattern sounds like you" width="720" height="1491">
         </div>
       </div>
@@ -220,7 +219,7 @@
       <a class="card" href="shipped/" aria-label="Shipped: everything I’ve made since August">
         <div class="card-top"><span class="label">Everything I’ve made</span><span class="label live">Updated weekly</span></div>
         <div class="card-copy"><h2>Shipped</h2><p class="line"><span data-ship-count>38</span> things since August, from client launches to tools I made for myself.</p></div>
-        <div class="media"><span class="ship-hero" aria-hidden="true"><span class="ship-fly" data-fly></span><span class="obj-sprite ship-pip" style="--sheet:url('/assets/media/shipped/pip.webp')"></span></span></div>
+        <div class="media"><span class="ship-hero" aria-hidden="true"><span class="ship-fly" data-fly></span><span class="obj-sprite ship-pip" style="--sheet:url('/assets/media/shipped/pip-home.webp')"></span></span></div>
       </a>
       <a class="tile-cap item-cap" href="shipped/" tabindex="-1"><b>Shipped</b><span><span data-ship-count>38</span> things since August</span></a>
     </article>
@@ -298,13 +297,13 @@
 
 
 
-<script src="assets/js/site.js" defer></script>
-<script src="assets/js/sound.js" defer></script>
-<script src="assets/js/ship-objects.js" defer></script>
-<script src="assets/js/shipped.js" defer></script>
+<!-- The intro first, so the first screen doesn't wait for the rest; Quit28's card (and the butterfly it mounts) before it, because the intro waits for its picture. -->
 <script src="assets/js/meridian-line.js" defer></script>
 <script src="assets/js/q28-card.js" defer></script>
-<script src="assets/js/lab.js" defer></script>
 <script src="assets/js/intro.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/sound.js" defer></script>
+<script src="assets/js/shipped.js" defer></script>
+<script src="assets/js/lab.js" defer></script>
 </body>
 </html>

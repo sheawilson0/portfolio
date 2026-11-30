@@ -1,7 +1,7 @@
 /* Tiles and their pictures: the layered .art stages (Snapshot, JumpStart, Brain Dump, Cipher, Amp), Quit28 live
    (q28-card.js) and the Shipped picture. Used by the homepage cards and by the Next tiles on the case pages. */
-@font-face { font-family: 'Manrope'; src: url(../fonts/Manrope-600.woff2) format('woff2'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'Manrope'; src: url(../fonts/Manrope-800.woff2) format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url(../fonts/Manrope-600-latin.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url(../fonts/Manrope-800-latin.woff2) format('woff2'); font-weight: 800; font-display: swap; }
 /* ───────── Quit28, live (q28-card.js) ─────────
    Copied from the app at its own sizes (Quit-Coach journey.module.css, craving-timer.module.css): Manrope, the
    green logged days, pink day 28, the blue breathing circles. On a 520 × 540 stage (fitted to 520 × 500); each piece
@@ -123,11 +123,12 @@ body[data-ship="yellow"] .m-ship { --bg1: #ffc21f; --bg2: #ff8a1f; --shade: #c24
 .ship-hero { position: relative; display: flex; align-items: flex-end; gap: 6px; }
 .ship-hero > * { translate: calc(var(--px, 0) * var(--d, 0) * 40px) calc(var(--py, 0) * var(--d, 0) * 30px); }
 .ship-fly { --d: -.5; width: 190px; height: 190px; margin-bottom: 40px; color: #f6c93a; --head: currentColor; filter: drop-shadow(0 18px 22px rgba(60, 0, 0, .3)); }
-.ship-pip { --d: 1; --z: 2; flex: none; animation: pip-idle 5.4s steps(6) infinite; filter: drop-shadow(0 18px 18px rgba(60, 0, 0, .28)); }
+.ship-pip { --d: 1; --z: 2; --r: 1; flex: none; animation: pip-idle 5.4s steps(6) infinite; filter: drop-shadow(0 18px 18px rgba(60, 0, 0, .28)); }
 :is(.tile, .item):hover .ship-pip { animation: pip-greet 1.3s steps(5) infinite; }
-@keyframes pip-idle { from { background-position: 0 -624px; } to { background-position: -1152px -624px; } }
-@keyframes pip-greet { from { background-position: 0 -416px; } to { background-position: -960px -416px; } }
-@media (prefers-reduced-motion: reduce) { .ship-pip, :is(.tile, .item):hover .ship-pip { animation: none; background-position: 0 -624px; } }
+/* pip-home.webp is rows 2 (wave) and 3 (idle) of the full sheet, so the homepage doesn't load all twelve moods. */
+@keyframes pip-idle { from { background-position: 0 -208px; } to { background-position: -1152px -208px; } }
+@keyframes pip-greet { from { background-position: 0 0; } to { background-position: -960px 0; } }
+@media (prefers-reduced-motion: reduce) { .ship-pip, :is(.tile, .item):hover .ship-pip { animation: none; background-position: 0 -208px; } }
 /* At night the tiles' colour is dimmed, so it sits in the dark page instead of glaring. Only the colour: the
    pictures on top paint over this layer and stay as they are. */
 .tile-art::before { content: ""; position: absolute; inset: 0; background: #05070b; opacity: 0; pointer-events: none; transition: opacity .6s var(--ease); }

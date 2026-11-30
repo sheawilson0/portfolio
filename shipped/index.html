@@ -23,6 +23,7 @@
   // Came from another page on the site (not a reload or a first visit): html.hop skips the long entrances.
   try { const n = performance.getEntriesByType('navigation')[0]; if (n && n.type !== 'reload' && document.referrer.startsWith(location.origin + '/')) document.documentElement.classList.add('hop'); } catch (e) {}
 </script>
+<script id="shipped-lead">if (!new URLSearchParams(location.search).has('drafts') && ["#2026-11-15-three-ways-through-the-same-street", ''].includes(decodeURIComponent(location.hash))) document.head.insertAdjacentHTML('beforeend', "<link rel=\"preload\" as=\"image\" imagesrcset=\"/assets/media/shipped/drafts/two-shores-480w.webp 480w, /assets/media/shipped/drafts/two-shores-800w.webp 800w, /assets/media/shipped/drafts/two-shores-1200w.webp 1200w\" imagesizes=\"(max-width: 700px) 280px, 360px\">");</script>
 <script src="/assets/js/sky.js"></script>
 <script src="/assets/js/shipped-transition.js"></script>
 <link rel="stylesheet" href="/assets/fonts/portfolio.css">
