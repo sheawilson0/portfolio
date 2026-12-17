@@ -29,6 +29,18 @@
     },
     {
       "d": "2026-12-15",
+      "p": "Cadence",
+      "k": "personal",
+      "t": "A new dictation pill",
+      "l": "Click the waveform to see your words. Cancel by mistake and you get eight seconds to undo it.",
+      "img": "/assets/media/shipped/drafts/cadence-pill.webp",
+      "o": "screen",
+      "w": 900,
+      "h": 562,
+      "video": "/assets/media/shipped/drafts/cadence-pill.mp4"
+    },
+    {
+      "d": "2026-12-15",
       "p": "Helm",
       "k": "uni",
       "t": "See the change before you reply",
