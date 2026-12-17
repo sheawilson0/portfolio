@@ -197,6 +197,7 @@
     all: '<path d="M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z" stroke-linejoin="round"/>',
     personal: '<path d="M8 2.5l1.4 3.6 3.6 1.4-3.6 1.4L8 12.5 6.6 8.9 3 7.5l3.6-1.4z" stroke-linejoin="round"/>',
     work: '<rect x="2.5" y="5" width="11" height="8" rx="1.6"/><path d="M6 5V3.8c0-.5.4-.8.8-.8h2.4c.5 0 .8.4.8.8V5M2.5 8.5h11"/>',
+    uni: '<path d="M1.8 6.2 8 3.2l6.2 3L8 9.2zM4.4 7.6v3.2c1 1 2.2 1.5 3.6 1.5s2.6-.5 3.6-1.5V7.6M14.2 6.2v3.6" stroke-linecap="round" stroke-linejoin="round"/>',
     web: '<rect x="2.5" y="3" width="11" height="10" rx="1.8"/><path d="M2.5 6h11"/><circle cx="4.6" cy="4.5" r=".1"/>',
     lock: '<rect x="3.5" y="7" width="9" height="6.5" rx="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/>',
     search: '<circle cx="7.2" cy="7.2" r="4.2"/><path d="M10.4 10.4l3 3" stroke-linecap="round"/>',
@@ -250,11 +251,11 @@
     const shown = () => all.filter((s) => !s.minor); // small updates stay hidden
     let filter = 'all', items = [], stands = [], marks = [], current = -1;
 
-    // The filter menu: everything, personal or work, and the projects with more than one thing in them.
+    // The filter menu: everything, personal, work or university, and the projects with more than one thing in them.
     function filters() {
       const count = {}, icons = {};
       shown().forEach((s) => { count[s.p] = (count[s.p] || 0) + 1; if (s.o === 'icon' && s.img) icons[s.p] = s.img; });
-      const opts = [['all', 'All', svg('all')], ['k:personal', 'Personal', svg('personal')], ['k:work', 'Work', svg('work')]];
+      const opts = [['all', 'All', svg('all')], ['k:personal', 'Personal', svg('personal')], ['k:work', 'Work', svg('work')], ['k:uni', 'University', svg('uni')]];
       // Client work isn't its own entry: Work already covers it.
       Object.keys(count).filter((p) => count[p] > 1 && p !== 'Client work').sort((a, b) => count[b] - count[a]).forEach((p) => {
         opts.push([`p:${p}`, p, icons[p] ? `<img src="${esc(icons[p])}" alt="">` : svg('web')]);
