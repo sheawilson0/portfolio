@@ -2,6 +2,44 @@
   "_about": "Everything Shea has shipped, newest first. d = date, t = title, l = one line, p = project, k = personal | work | uni. img and href are optional. wraps: true keeps a card blurred until it can go public; write its t and l so they give nothing away. draft: true hides an entry until Shea has checked it. o is how the picture stands on the timeline: icon (an app icon), cutout (a transparent object), phone (a screenshot in a phone), screen (a screenshot in a window). No img: a tile with the first letter. minor: true marks small updates; the street can shrink or hide them. w/h are the source image dimensions. Images in shipped/ with w/h have 480w, 800w and 1200w WebP variants. After editing run node tools/sync-shipped.mjs to refresh the first-paint data in shipped/index.html.",
   "ships": [
     {
+      "d": "2026-12-17",
+      "p": "Client work",
+      "k": "work",
+      "t": "The stadium, on film",
+      "l": "29 seconds, recorded straight from the live 3D scene. Sunset, a night stage, then a goal.",
+      "img": "/assets/media/shipped/drafts/private/stadium-film.webp",
+      "o": "screen",
+      "w": 1280,
+      "h": 720,
+      "video": "/assets/media/shipped/drafts/private/stadium-film.mp4",
+      "wraps": true
+    },
+    {
+      "d": "2026-12-16",
+      "p": "Meridian",
+      "k": "uni",
+      "t": "Mochi shows you round",
+      "l": "A two-minute tour of how Meridian became Helm. Mochi talks, flies to the line it means and lights it up.",
+      "href": "https://uni.shea0.com/06/",
+      "img": "/assets/media/shipped/drafts/mochi-tour.webp",
+      "o": "screen",
+      "w": 1280,
+      "h": 800,
+      "video": "/assets/media/shipped/drafts/mochi-tour.mp4"
+    },
+    {
+      "d": "2026-12-15",
+      "p": "Meridian",
+      "k": "uni",
+      "t": "See the change before you reply",
+      "l": "An idea for Helm. A festival wants doors an hour later, so you try it on the poster and tickets first.",
+      "img": "/assets/media/shipped/drafts/helm-festival.webp",
+      "o": "screen",
+      "w": 1280,
+      "h": 800,
+      "video": "/assets/media/shipped/drafts/helm-festival.mp4"
+    },
+    {
       "d": "2026-11-30",
       "p": "Meridian",
       "k": "uni",
